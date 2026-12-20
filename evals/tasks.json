@@ -1,0 +1,22 @@
+[
+  {"id": 1,  "task": "Write a Python function that debounces a callback and add a unit test for it", "expected_lane": "coding"},
+  {"id": 2,  "task": "Debug this script: it throws a KeyError when the config file is empty", "expected_lane": "coding"},
+  {"id": 3,  "task": "Refactor this JavaScript module to remove the duplicated fetch logic", "expected_lane": "coding"},
+  {"id": 4,  "task": "Implement a SQL query that finds duplicate email addresses in the users table", "expected_lane": "coding"},
+  {"id": 5,  "task": "Research what is known about small language models running on consumer GPUs, with sources", "expected_lane": "research"},
+  {"id": 6,  "task": "Investigate and compare vector databases for a personal notes app; survey the evidence", "expected_lane": "research"},
+  {"id": 7,  "task": "Find out the state of the art in on-device speech recognition and cite benchmark results", "expected_lane": "research"},
+  {"id": 8,  "task": "Research the literature on retrieval-augmented generation failure modes", "expected_lane": "research"},
+  {"id": 9,  "task": "Review this pull request description and critique the migration plan", "expected_lane": "review"},
+  {"id": 10, "task": "Audit this budget spreadsheet and check this for arithmetic errors", "expected_lane": "review"},
+  {"id": 11, "task": "Proofread and give feedback on this cover letter draft", "expected_lane": "review"},
+  {"id": 12, "task": "Evaluate this architecture proposal and assess its weak points", "expected_lane": "review"},
+  {"id": 13, "task": "Summarize this entire codebase and map how the modules depend on each other", "expected_lane": "long_context"},
+  {"id": 14, "task": "Read this full transcript of a three-hour meeting and extract every decision", "expected_lane": "long_context"},
+  {"id": 15, "task": "Answer questions over this long document: a 400-page technical manual", "expected_lane": "long_context"},
+  {"id": 16, "task": "Search this complete archive of ten years of email for mentions of the contract", "expected_lane": "long_context"},
+  {"id": 17, "task": "Classify each of these thousands of support tickets by topic, one by one", "expected_lane": "volume"},
+  {"id": 18, "task": "Label all product reviews in this batch as positive, negative, or neutral", "expected_lane": "volume"},
+  {"id": 19, "task": "Tag each row in this bulk export with a category; there are 50000 rows", "expected_lane": "volume"},
+  {"id": 20, "task": "For each of these survey responses, extract the mentioned product name", "expected_lane": "volume"}
+]
