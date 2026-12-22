@@ -55,9 +55,16 @@ def complete(lane: Lane, task: str) -> Completion:
 
     import litellm  # imported lazily so mock mode needs no provider setup
 
+    kwargs = {}
+    if lane.effort and lane.model.startswith("anthropic/"):
+        # LiteLLM maps reasoning_effort -> Anthropic output_config.effort.
+        # Gated to Anthropic models so a lane-model override to another
+        # provider never receives a parameter it may reject.
+        kwargs["reasoning_effort"] = lane.effort
     response = litellm.completion(
         model=lane.model,
         messages=[{"role": "user", "content": task}],
+        **kwargs,
     )
     usage = response.usage
     prompt_tokens = usage.prompt_tokens

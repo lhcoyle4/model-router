@@ -1,6 +1,9 @@
 """Config-driven routing table.
 
-Updated Dec 20, 2026 from live verification (first routed task: the
+Updated Dec 22, 2026: Anthropic lanes moved to Claude Sonnet 5.6
+(same $2/$10 pricing; config had stale $3/$15) with effort pinned to
+"high" explicitly, since 5.6 defaults to medium where 5.5 defaulted high.
+Previously updated Dec 20, 2026 from live verification (first routed task: the
 router improving itself, coding lane = Claude Sonnet 5.5): retired models
 replaced, per-lane fallback_model added after Gemini 3.5 Flash 503s in the
 live eval, and a free local lane (Ollama Qwen on Lemur) added.
@@ -28,16 +31,21 @@ class Lane:
     output_price_per_mtok: float
     description: str
     fallback_model: str = ""
+    # Explicit reasoning effort (e.g. "high"); "" = provider default.
+    # Sonnet 5.6 defaults to medium where 5.5 defaulted high, so the
+    # Anthropic lanes pin "high" to keep behavior unchanged (Dec 22, 2026).
+    effort: str = ""
 
 
 DEFAULT_LANES: dict[str, Lane] = {
     "coding": Lane(
         name="coding",
-        model="anthropic/claude-sonnet-5-5",
-        input_price_per_mtok=3.00,
-        output_price_per_mtok=15.00,
+        model="anthropic/claude-sonnet-5-6",
+        input_price_per_mtok=2.00,
+        output_price_per_mtok=10.00,
         description="Write, debug, or refactor code",
         fallback_model="openai/gpt-4.1-mini",
+        effort="high",
     ),
     "research": Lane(
         name="research",
@@ -49,11 +57,12 @@ DEFAULT_LANES: dict[str, Lane] = {
     ),
     "review": Lane(
         name="review",
-        model="anthropic/claude-sonnet-5-5",
-        input_price_per_mtok=3.00,
-        output_price_per_mtok=15.00,
+        model="anthropic/claude-sonnet-5-6",
+        input_price_per_mtok=2.00,
+        output_price_per_mtok=10.00,
         description="Critique, audit, or check existing work",
         fallback_model="openai/gpt-4.1-mini",
+        effort="high",
     ),
     "long_context": Lane(
         name="long_context",
@@ -73,11 +82,12 @@ DEFAULT_LANES: dict[str, Lane] = {
     ),
     "general": Lane(
         name="general",
-        model="anthropic/claude-sonnet-5-5",
-        input_price_per_mtok=3.00,
-        output_price_per_mtok=15.00,
+        model="anthropic/claude-sonnet-5-6",
+        input_price_per_mtok=2.00,
+        output_price_per_mtok=10.00,
         description="Fallback for anything unclassified",
         fallback_model="gemini/gemini-3.5-flash-lite",
+        effort="high",
     ),
     "local": Lane(
         name="local",
@@ -101,6 +111,7 @@ def get_lane(name: str) -> Lane:
             output_price_per_mtok=lane.output_price_per_mtok,
             description=lane.description,
             fallback_model=lane.fallback_model,
+            effort=lane.effort,
         )
     return lane
 

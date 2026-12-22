@@ -52,7 +52,7 @@ Lanes and their default models live in `src/model_router/config.py`.
 Override any lane's model without touching code:
 
 ```bash
-MODEL_ROUTER_MODEL_CODING=anthropic/claude-sonnet-4-5 model-router route "..."
+MODEL_ROUTER_MODEL_CODING=anthropic/claude-sonnet-5-6 model-router route "..."
 ```
 
 ## Usage and cost log
